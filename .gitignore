@@ -1,0 +1,26 @@
+# Environment variables
+.env
+
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+
+# Internal working files
+Szkic.txt
+santander_erste_project_plan.md
+
+# Raw data
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
