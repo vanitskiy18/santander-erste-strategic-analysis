@@ -1,6 +1,11 @@
 import pandas as pd
 from configuration.database import engine
+
+
+# -----------------------------
 # Eurostat python_data_processing
+# -----------------------------
+
 
 # Load raw Eurostat GDP data from TSV
 df = pd.read_csv('data/eurostat/eurostat_gdp.tsv', sep='\t')
@@ -43,7 +48,10 @@ gdp = (
 )
 
 
+# -----------------------------
 # ECB python_data_processing
+# -----------------------------
+
 
 from pathlib import Path
 
@@ -107,16 +115,22 @@ for file in ecb_files:
 # Combine all 28 country-metric time series into one long table
 ecb = pd.concat(ecb_data, ignore_index=True)
 
+
+# -----------------------------
+# Load processed data into MySQL
+# -----------------------------
+
+
 gdp.to_sql(
-    "gdp",
+    'gdp',
     con=engine,
-    if_exists="append",
+    if_exists='append',
     index=False
 )
 
 ecb.to_sql(
-    "ecb",
+    'ecb',
     con=engine,
-    if_exists="append",
+    if_exists='append',
     index=False
 )

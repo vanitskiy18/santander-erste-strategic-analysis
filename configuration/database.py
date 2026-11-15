@@ -20,5 +20,3 @@ url = URL.create(
 )
 
 engine = create_engine(url)
-
-print(mysql_password is None)
