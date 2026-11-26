@@ -110,20 +110,22 @@ poland_dynamic_df = poland_dynamic_df.melt(
     var_name = 'period',
     value_name = 'value')
 
-# EUR/PLN quarter-end exchange rates used to convert Polish values from PLN thousand to EUR million.
-# Source: TradingView — https://pl.tradingview.com/symbols/EURPLN/?timeframe=60M
+# EUR/PLN quarter-end exchange rates used to convert Polish values
+# from PLN thousand to EUR million.
+# Source: National Bank of Poland (NBP) — https://api.nbp.pl/
+# Table A — official average exchange rates.
 #
-# Closing exchange rates are used for the final observation of each quarter rather than period-average rates.
+# For each quarter, the last published daily rate is used.
 # The rates correspond respectively to:
-# 2023Q1 — 27 Mar 2023
-# 2023Q2 — 26 Jun 2023
-# 2023Q3 — 25 Sep 2023
-# 2023Q4 — 25 Dec 2023
-# 2024Q1 — 25 Mar 2024
-# 2024Q2 — 24 Jun 2024
+# 2023Q1 — 31 Mar 2023
+# 2023Q2 — 30 Jun 2023
+# 2023Q3 — 29 Sep 2023
+# 2023Q4 — 29 Dec 2023
+# 2024Q1 — 29 Mar 2024
+# 2024Q2 — 28 Jun 2024
 # 2024Q3 — 30 Sep 2024
-# 2024Q4 — 30 Dec 2024
-exchange_rates = [4.677700, 4.432200, 4.624200, 4.339880, 4.292600, 4.310300, 4.313800, 4.269900]
+# 2024Q4 — 31 Dec 2024
+exchange_rates = [4.6755, 4.4503, 4.6356, 4.3480, 4.3009, 4.3130, 4.2791, 4.2730]
 
 # Convert Polish values from PLN thousand to EUR million
 for i in range(len(exchange_rates)):

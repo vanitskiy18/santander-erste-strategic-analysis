@@ -25,10 +25,10 @@ poland_2024 = df_1[df_1[3].isin(metrics_pl)][[3,36]].copy().reset_index(drop=Tru
 
 poland_2024.columns = ['metric', 'value']
 
-# Convert values from PLN thousand to EUR million using the EUR/PLN exchange rate
-# of 4.26990 on 30 December 2024.
-# Source: TradingView — https://pl.tradingview.com/symbols/EURPLN/?timeframe=60M
-poland_2024['value'] = round(poland_2024['value']/1000/4.26990, 3)
+# Convert values from PLN thousand to EUR million using the official
+# NBP EUR/PLN exchange rate of 4.2730 on 31 December 2024.
+# Source: https://api.nbp.pl/api/exchangerates/rates/a/eur/2024-12-31/
+poland_2024['value'] = round(poland_2024['value']/1000/4.2730, 3)
 
 # Standardize the loan metric name to match the Erste datasets
 poland_2024['metric'] = poland_2024['metric'].replace(
