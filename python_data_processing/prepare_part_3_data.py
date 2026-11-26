@@ -10,6 +10,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Santander Group Data Processing
 # -------------------------------
 
+# Source: Santander Group — Financial Report 2024
+# https://www.santander.com/en/shareholders-and-investors/financial-and-economic-information/quarterly-results
+#
+# Worksheet: RCB_by_country_EUR.
+# Period: 2023Q1–2024Q4.
+# Countries: Spain, United Kingdom, Mexico and Brazil.
+# Original financial values in EUR million.
+#
+# Quarterly financial values and annual changes are
+# reported by Santander Group.
+# Data extraction, cleaning and transformation by the author.
 
 # Load Santander Group country-level data in EUR
 df_1 = pd.read_excel( BASE_DIR / 'data' / 'santander' / 'santander_financial_report_2024.xlsx',
@@ -80,6 +91,17 @@ santander_dynamic_df = pd.concat(santander_dynamic_parts, ignore_index=True).mel
 # Santander Bank Polska Data Processing
 # --------------------------------------
 
+# Source: Santander Bank Polska — Financial Data 2024
+# Published in the Investor Relations section of Erste Bank Polska.
+# https://www.erste.pl/relacje-inwestorskie/sprawozdanie-finansowe
+#
+# Worksheets: P&L (Profit and Loss) and BS (Balance Sheet).
+# Period: 2023Q1–2024Q4.
+# Original financial values in PLN thousand.
+#
+# Data extraction, standardisation, currency conversion
+# and calculation of annual absolute and percentage
+# changes by the author.
 
 # Load Polish Santander Bank Polska data from separate P&L and balance-sheet sheets
 dfs_poland = pd.read_excel(BASE_DIR / 'data' / 'erste_pl' / 'erste_pl_dane_finansowe_2024.xlsx',
@@ -140,6 +162,11 @@ poland_dynamic_df['year'] = np.where(poland_dynamic_df['period'].str.contains(r'
 # Calculate Poland's 2024 vs 2023 changes using metric-specific methodology:
 # Profit before tax is compared on a full-year basis,
 # while loans and deposits are compared as year-end balance-sheet values.
+# Unlike the annual changes extracted directly from
+# Santander Group's reporting for the other four countries,
+# Poland's annual absolute and percentage changes are
+# independently calculated by the author using quarterly
+# financial data published by Santander Bank Polska.
 absolute_changes = []
 pct_changes = []
 

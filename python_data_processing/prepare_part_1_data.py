@@ -6,6 +6,13 @@ from configuration.database import engine
 # Eurostat python_data_processing
 # -----------------------------
 
+# Source: Eurostat — GDP and main components (nama_10_gdp)
+# https://ec.europa.eu/eurostat/en/web/products-datasets/-/NAMA_10_GDP
+#
+# Indicator: Real GDP growth (percentage change on previous year).
+# Period: 2019–2024.
+# Original data provided by Eurostat.
+# Data selection, cleaning and transformation by the author.
 
 # Load raw Eurostat GDP data from TSV
 df = pd.read_csv('data/eurostat/eurostat_gdp.tsv', sep='\t')
@@ -52,6 +59,20 @@ gdp = (
 # ECB python_data_processing
 # -----------------------------
 
+# Source: European Central Bank (ECB) — ECB Data Portal
+# https://data.ecb.europa.eu/
+#
+# Consolidated Banking Data (CBD2):
+# https://data.ecb.europa.eu/data/datasets/CBD2
+# Indicators: Return on Assets (ROA) and Return on Equity (ROE).
+#
+# MFI Interest Rate Statistics (MIR):
+# https://data.ecb.europa.eu/data/datasets/MIR
+# Indicators: Household housing loan and deposit interest rates.
+#
+# Period: 2019–2024.
+# Original data provided by the ECB.
+# Data selection, cleaning and transformation by the author.
 
 from pathlib import Path
 

@@ -10,6 +10,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Santander Bank Polska / Poland
 # -----------------------------
 
+# Source: Santander Bank Polska — Financial Data 2024
+# Published in the Investor Relations section of Erste Bank Polska.
+# https://www.erste.pl/relacje-inwestorskie/sprawozdanie-finansowe
+#
+# Worksheet: BS (Balance Sheet).
+# Reporting date: 31 December 2024.
+# Original financial values in PLN thousand.
+# Data extraction, standardisation and currency conversion
+# by the author.
 
 # Load the 2024 balance sheet data for Santander Bank Polska
 df_1 = pd.read_excel(
@@ -44,6 +53,14 @@ poland_2024['period']='2024Q4'
 # Erste Group consolidated data
 # -----------------------------
 
+# Source: Erste Group — Annual Report 2024, Key Financials
+# https://www.erstegroup.com/en/investors/annualreport2024/downloads
+#
+# Scope: Consolidated Erste Group financial data.
+# Reporting date: 31 December 2024.
+# Original financial values in EUR million.
+# Data extraction and standardisation by the author.
+
 # Load consolidated Erste Group financial data
 df_2=pd.read_excel(BASE_DIR / 'data' / 'erste' / 'erste_key_financials_2024.xlsx', header=None)
 
@@ -65,6 +82,15 @@ erste_2024['period']  = '2024Q4'
 # Erste local-market data by country
 # ---------------------------------------
 
+# Source: Erste Group — Annual Report 2024,
+# Key Financials and Operational Data (5 Years)
+# https://www.erstegroup.com/en/investors/annualreport2024/downloads
+#
+# Worksheet: AS T08 (CEE local data).
+# Reporting date: 31 December 2024.
+# Scope: Erste Group's local banking operations.
+# Original financial values in EUR million.
+# Data extraction, aggregation and standardisation by the author.
 
 # Load consolidated local-entity data for Erste's individual markets
 df_3 = pd.read_excel(BASE_DIR / 'data' / 'erste' / 'erste_key_financials_operational_5_year.xlsx',
