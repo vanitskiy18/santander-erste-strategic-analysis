@@ -7,6 +7,7 @@
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-Database%20Integration-red)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualisation-blue)
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange)
+[![Live Report](https://img.shields.io/badge/Live_Report-GitHub_Pages-238636)](https://vanitskiy18.github.io/santander-erste-strategic-analysis/)
 
 An independent financial and strategic analysis of
 Erste Group's acquisition of a controlling stake in Santander Bank Polska,
@@ -31,7 +32,7 @@ technical perspectives.
 
 ### Analytical Report
 
-- **[Full HTML Report](docs/index.html)** — the complete
+- **[Full Interactive Report](https://vanitskiy18.github.io/santander-erste-strategic-analysis/)** — the complete
   analysis, including financial visualisations, Python code,
   SQL queries and strategic conclusions. The report features
   an interactive table of contents for convenient navigation.
@@ -625,7 +626,7 @@ A database configuration template is provided in
 
 Users wishing only to explore the analytical
 results can open the pre-generated
-[HTML report](docs/index.html) without
+[HTML report](https://vanitskiy18.github.io/santander-erste-strategic-analysis/) without
 reproducing the underlying database or
 data processing workflow.
 
